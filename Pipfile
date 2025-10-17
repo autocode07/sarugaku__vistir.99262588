@@ -1,0 +1,34 @@
+[packages]
+vistir = { path = '.', editable = true, extras = ["tests"] }
+
+[dev-packages]
+invoke = '*'
+flake8 = '*'
+parver = '*'
+rope = '*'
+black = {version = "*", markers = "python_version>='3.6'"}
+towncrier = '*'
+wheel = '*'
+pytest = '*'
+pytest-xdist = '*'
+pytest-cov = '*'
+pytest-timeout = '*'
+hypothesis = '*'
+sphinx = '*'
+sphinx-rtd-theme = '*'
+hypothesis-fspaths = "*"
+six = "*"
+
+[scripts]
+release = 'inv release'
+black = 'black src/vistir/ --exclude "/(\.git|\.hg|\.mypy_cache|\.tox|\.venv|_build|buck-out|build|dist|src/vistir/_vendor)/"'
+tests = "pytest -v tests"
+draft = "towncrier --draft"
+changelog = "towncrier"
+build = "setup.py sdist bdist_wheel"
+upload = "twine upload dist/*"
+docs = "inv build-docs"
+mdchangelog = "pandoc CHANGELOG.rst -f rst -t markdown -o CHANGELOG.md"
+
+[pipenv]
+allow_prereleases = true
