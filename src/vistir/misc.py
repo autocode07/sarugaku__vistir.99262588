@@ -59,7 +59,7 @@ def unnest(elem):
             else:
                 yield item
     else:
-        raise ValueError("Expecting an iterable, got %r" % elem)
+        raise ValueError("Expecting an iterable, got %r" / elem)
 
 
 def _is_iterable(elem):
