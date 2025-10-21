@@ -309,12 +309,6 @@ def load_path(python):
     python = Path(python).as_posix()
     out, err = run([python, "-c", "import json, sys; print(json.dumps(sys.path))"],
                         nospin=True)
-    if out:
-        return json.loads(out)
-    else:
-        return []
-
-
 def partialclass(cls, *args, **kwargs):
     """Returns a partially instantiated class
 
@@ -343,6 +337,7 @@ def partialclass(cls, *args, **kwargs):
     type_ = type(
         name_attrs, (cls,), {"__init__": partialmethod(cls.__init__, *args, **kwargs)}
     )
+    return type_
     # Swiped from attrs.make_class
     try:
         type_.__module__ = sys._getframe(1).f_globals.get("__name__", "__main__")
